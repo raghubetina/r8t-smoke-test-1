@@ -1,0 +1,71 @@
+<% content_for :title, "Listings" %>
+
+<h1>Listings</h1>
+
+<aside style="background: #f5f5f5; padding: 0.5rem; margin-bottom: 0.75rem;">
+  <strong>Trending (cached 5 min)</strong>:
+  <% @trending.each do |name, count| %>
+    <span><%= name %> (<%= count %>)</span>
+  <% end %>
+</aside>
+
+<%= turbo_stream_from :listings_feed %>
+<section style="background: #fffbe6; padding: 0.5rem; margin-bottom: 0.75rem;">
+  <strong>Live feed (Solid Cable)</strong> — new listings appear here in real time.
+  <div id="listings_feed"></div>
+</section>
+
+<%= search_form_for @q, url: listings_path, html: {style: "margin-bottom: 1rem"} do |f| %>
+  <%= f.label :title_or_description_cont, "Search" %>
+  <%= f.search_field :title_or_description_cont, placeholder: "title or description" %>
+
+  <%= f.label :category_id_eq, "Category" %>
+  <%= f.select :category_id_eq, @categories.map { |c| [c.name, c.id] }, include_blank: "All" %>
+
+  <%= f.label :price_gteq, "Min price" %>
+  <%= f.number_field :price_gteq, step: 0.01 %>
+
+  <%= f.label :price_lteq, "Max price" %>
+  <%= f.number_field :price_lteq, step: 0.01 %>
+
+  <%= f.label :s, "Sort" %>
+  <%= f.select :s, [
+    ["Newest", "created_at desc"],
+    ["Oldest", "created_at asc"],
+    ["Price low → high", "price asc"],
+    ["Price high → low", "price desc"]
+  ], include_blank: false %>
+
+  <%= f.submit "Filter" %>
+<% end %>
+
+<p>
+  <%= "Total: #{@listings.total_count}" %>
+  <% if user_signed_in? %>
+    | <%= link_to "New listing", new_listing_path %>
+    | <%= link_to "My favorites", favorites_path %>
+    | <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+  <% else %>
+    | <%= link_to "Sign in", new_user_session_path %>
+    | <%= link_to "Sign up", new_user_registration_path %>
+  <% end %>
+</p>
+
+<div id="listings">
+  <% @listings.each do |listing| %>
+    <%= render listing %>
+    <p>
+      <%= link_to "Show this listing", listing %>
+      <% if user_signed_in? %>
+        <% existing = current_user.favorites.find_by(listing_id: listing.id) %>
+        <% if existing %>
+          <%= button_to "Unfavorite", favorite_path(existing), method: :delete %>
+        <% else %>
+          <%= button_to "Favorite", favorites_path(listing_id: listing.id) %>
+        <% end %>
+      <% end %>
+    </p>
+  <% end %>
+</div>
+
+<%= paginate @listings %>

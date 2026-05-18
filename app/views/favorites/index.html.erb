@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "My favorites" %>
+
+<h1>My favorites</h1>
+
+<% if @favorites.empty? %>
+  <p>You haven't favorited anything yet. <%= link_to "Browse listings", listings_path %></p>
+<% else %>
+  <% @favorites.each do |favorite| %>
+    <%= render favorite.listing %>
+    <p>
+      <%= link_to "Show this listing", favorite.listing %>
+      <%= button_to "Remove from favorites", favorite_path(favorite), method: :delete %>
+    </p>
+  <% end %>
+<% end %>
+
+<p><%= link_to "Back to listings", listings_path %></p>

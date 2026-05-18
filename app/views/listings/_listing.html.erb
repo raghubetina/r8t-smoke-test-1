@@ -1,0 +1,8 @@
+<div id="<%= dom_id listing %>" style="border: 1px solid #ddd; padding: 0.75rem; margin: 0.5rem 0;">
+  <p><strong>Title:</strong> <%= listing.title %></p>
+  <p><strong>Description:</strong> <%= listing.description %></p>
+  <p><strong>Price:</strong> <%= number_to_currency(listing.price) if listing.price %></p>
+  <p><strong>Seller:</strong> <%= listing.user.display_name %></p>
+  <p><strong>Category:</strong> <%= link_to listing.category.name, listing.category %></p>
+  <p><strong>Status:</strong> <%= listing.status %></p>
+</div>

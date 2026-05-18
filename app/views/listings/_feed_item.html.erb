@@ -1,0 +1,4 @@
+<div id="<%= dom_id listing, :feed %>" style="border-left: 3px solid #4a90e2; padding: 0.25rem 0.5rem; margin: 0.25rem 0;">
+  <strong><%= listing.title %></strong> — <%= number_to_currency(listing.price) if listing.price %>
+  <em>(<%= listing.category&.name %>, by <%= listing.user.display_name %>)</em>
+</div>

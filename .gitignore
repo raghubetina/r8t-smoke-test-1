@@ -39,3 +39,6 @@ examples.txt
 
 # Ignore public uploads
 /public/uploads/*
+
+# Local Claude/agent traces
+/.learning-moments/

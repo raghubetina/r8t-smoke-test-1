@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @listing %>
+
+<div>
+  <%= link_to "Back to listings", listings_path %>
+  <% if user_signed_in? && @listing.user_id == current_user.id %>
+    | <%= link_to "Edit this listing", edit_listing_path(@listing) %>
+    <%= button_to "Destroy this listing", @listing, method: :delete %>
+  <% end %>
+</div>
